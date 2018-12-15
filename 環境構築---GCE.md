@@ -97,3 +97,8 @@ Sat Dec 15 20:24:07 2018
     $ pyenv local cookbook
     $ pyenv rehash
     ``` 
+    以下のコマンドで、 python が 3.6.7 となっていることを確認
+    ```
+    $ python --version
+    Python 3.6.7
+    ```
