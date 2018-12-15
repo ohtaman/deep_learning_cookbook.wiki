@@ -92,7 +92,8 @@ Sat Dec 15 20:24:07 2018
 2. pyenvの設定
     ```
     $ pyenv install 3.6.7
-    $ pyenv install virtualenv 3.6.7 cookbook
+    $ pyenv virtualenv 3.6.7 cookbook
     $ cd </path/to/repository>
     $ pyenv local cookbook
+    $ pyenv rehash
     ``` 
