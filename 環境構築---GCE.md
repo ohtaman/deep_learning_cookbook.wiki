@@ -133,6 +133,16 @@ totalMemory: 7.43GiB freeMemory: 7.22GiB
 3
 ```
 
+## 5. その他の設定
+
+1. jupyter notebook のパスワード設定
+   tokenでのアクセスは面倒なので、[このQiitaの記事](https://qiita.com/SaitoTsutomu/items/aee41edf1a990cad5be6)を参考にパスワードを設定しておく
+2. runipy のインストール
+   notebook を立ち上げておくのは面倒なので、`runipy`を入れておいて、notebookをコマンドで実行できるようにしておく
+   ```
+   $ pip install runipy
+   ```
+
 **pip-compileで生成されたrequirements.txt**
 ```
 #
