@@ -47,9 +47,52 @@ Sat Dec 15 20:24:07 2018
 
 ### cuDNNのインストール
 
-1. [https://developer.nvidia.com/rdp/cudnn-download](https://developer.nvidia.com/rdp/cudnn-download) でアカウント作成 & ログイン後、 `Download cuDNN v7.x.x (MM D,YYYY), for CUDA 9.0` を選択
-2. 
+1. [https://developer.nvidia.com/rdp/cudnn-download](https://developer.nvidia.com/rdp/cudnn-download) でアカウント作成(Joinをクリック) & ログイン後、 `Download cuDNN v7.x.x (MM D,YYYY), for CUDA 9.0` を選択し、以下の2ファイルをダウンロード
+   - cuDNN Runtime Library for Ubuntu16.04 (Deb)
+   - cuDNN Developer Library for Ubuntu16.04 (Deb)
+   ※ バイナリで配布されている TensorFlow (r1.12.0) は CUDA 9.0 用になっているので、 8.x、9.1、9.2、10.0 などでは動かない点に中い
+2. `gcloud`コマンドをつかってvm上にアップロード
+    ```bash
+    local_pc$ gcloud compute scp --zone <Zone名> </path/to/libcudnn7-dev_7.4.1.5-1+cuda9.0_amd64.deb> <ユーザー名>@<VM名>:
+    local_pc$ gcloud compute scp --zone <Zone名> </path/to/libcudnn7_7.4.1.5-1+cuda9.0_amd64.deb> <ユーザー名>@<VM名>:
+    ```
+3. インストール
+    ```
+    $ sudo dpkg -i libcudnn7*
+    ```
 
 ## 3. Python環境の構築
 
-3. pyenv + pyenv-virtualenv の設定 (optional)
+1. pyenv + pyenv-virtualenv の設定 (optional)
+    ```
+    $ sudo apt install zlib1g-dev libbz2-dev libreadline6-dev libsqlite3-dev libssl-dev
+    $ git clone git://github.com/yyuu/pyenv.git ${HOME}/.pyenv
+    $ git clone https://github.com/yyuu/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
+    ```
+    `~/.profile` に以下の内容を追加
+    ```
+    export PYENV_ROOT=$HOME/.pyenv
+    export PATH=$PYENV_ROOT/bin:$PATH
+    if command -v pyenv 1>/dev/null 2>&1; then
+      eval "$(pyenv init -)"
+      eval "$(pyenv virtualenv-init -)"
+    fi
+    ```
+    ./profile を読み込み直して、pyenvが起動できればOK
+    ```
+    $ source ~/.profile
+    $ pyenv --version
+    pyenv 1.2.8-5-gec9fb54
+    ```
+## 4. プロジェクトの設定
+1. リポジトリのclone
+    ```
+    $ git clone <path/to/repository: https://github.com/ohtaman/deep_learning_cookbook.git>
+    ```
+2. pyenvの設定
+    ```
+    $ pyenv install 3.6.7
+    $ pyenv install virtualenv 3.6.7 cookbook
+    $ cd </path/to/repository>
+    $ pyenv local cookbook
+    ``` 
