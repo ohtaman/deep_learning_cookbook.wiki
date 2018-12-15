@@ -66,8 +66,9 @@ Sat Dec 15 20:24:07 2018
 1. pyenv + pyenv-virtualenv の設定 (optional)
     ```
     $ sudo apt install zlib1g-dev libbz2-dev libreadline6-dev libsqlite3-dev libssl-dev
-    $ git clone git://github.com/yyuu/pyenv.git ${HOME}/.pyenv
+    $ git clone git://github.com/yyuu/pyenv.git ~/.pyenv
     $ git clone https://github.com/yyuu/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
+    $ git clone https://github.com/yyuu/pyenv-pip-rehash.git ~/.pyenv/plugins/pyenv-pip-rehash
     ```
     `~/.profile` に以下の内容を追加
     ```
@@ -95,10 +96,15 @@ Sat Dec 15 20:24:07 2018
     $ pyenv virtualenv 3.6.7 cookbook
     $ cd </path/to/repository>
     $ pyenv local cookbook
-    $ pyenv rehash
     ``` 
     以下のコマンドで、 python が 3.6.7 となっていることを確認
     ```
     $ python --version
     Python 3.6.7
+    ```
+3. ライブラリのインストール
+    ```
+    $ pip install pip-tools
+    $ pip-compile
+    $ pip-sync
     ```
