@@ -156,6 +156,22 @@ totalMemory: 7.43GiB freeMemory: 7.22GiB
    $ pip install runipy
    ```
 
+## opencv のインストール
+
+- https://www.pyimagesearch.com/2018/05/28/ubuntu-18-04-how-to-install-opencv/
+
+```
+$ cmake -D CMAKE_BUILD_TYPE=RELEASE \
+	-D CMAKE_INSTALL_PREFIX=~/.pyenv/versions/cookbook \
+	-D OPENCV_ENABLE_NONFREE=ON \
+	-D PYTHON_EXECUTABLE=~/.pyenv/versions/cookbook/bin/python \
+        -D BUILD_opencv_python3=ON \
+        -D WITH_CUDA=ON \
+	-D BUILD_EXAMPLES=ON ..
+$ make -j4
+$ make install
+```
+
 **pip-compileで生成されたrequirements.txt (後日修正あり)**
 ```
 #
