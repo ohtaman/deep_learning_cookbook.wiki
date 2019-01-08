@@ -121,6 +121,10 @@ requirements.txt はこのページ最下部の以下のとおり
         ```
         $ sudo apt install p7zip-full
         ```
+    15章でlibrosaを利用している
+        ```
+        $ sudo apt install ffmpeg
+        ```
 
 
 ## 5. 確認
