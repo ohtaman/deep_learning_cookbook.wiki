@@ -62,6 +62,15 @@ Sat Dec 15 20:24:07 2018
     ```
     $ sudo dpkg -i libcudnn7*
     ```
+## 3. 必要ライブラリのインストール
+
+Python以外のライブラリをインストールしておく
+
+    ```
+    $ sudo apt install libdb-dev  # 8章で Berkeley DB を使っているため
+    $ sudo apt install p7zip-full # 6章で 7z を解凍しているため
+    $ sudo apt install ffmpeg # 15章でlibrosaを利用しているため
+    ```
 
 ## 3. Python環境の構築
 
@@ -111,21 +120,6 @@ Sat Dec 15 20:24:07 2018
     $ pip-sync
     ```
 requirements.txt はこのページ最下部の以下のとおり
-
-4. Python以外のライブラリインストール
-    8章で Berkeley DB を使っている
-        ```
-        $ sudo apt install libdb-dev
-        ```
-    6章で 7z を解凍している
-        ```
-        $ sudo apt install p7zip-full
-        ```
-    15章でlibrosaを利用している
-        ```
-        $ sudo apt install ffmpeg
-        ```
-
 
 ## 5. 確認
 pythonでtensorflowを呼び出して、きちんと動作することを確認(最後に `3` と表示されることを確認)
